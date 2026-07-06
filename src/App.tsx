@@ -157,42 +157,27 @@ const CryptoTracker = () => {
         sats: false
     });
 
-    const calculateTickInterval = () => {
-        if (!chartData.length) return 50;
-
-        const visibleData = chartData.filter(point => {
-            if (!zoomDomain) return true;
-            return point.timestamp >= zoomDomain[0] && point.timestamp <= zoomDomain[1];
-        });
-
-        const containerWidth = 800;
-        const dateWidth = 100;
-        const maxTicks = Math.floor(containerWidth / dateWidth);
-
-        return Math.ceil(visibleData.length / maxTicks);
-    };
-
+    // Genereer gelijkmatig over de TIJD verdeelde ticks (niet per datapunt),
+    // zodat de x-as-labels evenredig staan en niet op elkaar stapelen.
     const generateTicks = () => {
         if (!chartData.length) return [];
 
         const visibleData = chartData.filter(point => {
             if (!zoomDomain) return true;
             return point.timestamp >= zoomDomain[0] && point.timestamp <= zoomDomain[1];
-        }).map(point => point.timestamp);
+        });
+        if (visibleData.length === 0) return [];
 
-        if (visibleData.length <= 1) return visibleData;
+        const min = zoomDomain ? zoomDomain[0] : visibleData[0].timestamp;
+        const max = zoomDomain ? zoomDomain[1] : visibleData[visibleData.length - 1].timestamp;
+        if (min >= max) return [min];
 
-        const interval = calculateTickInterval();
+        const count = 6; // aantal labels op de as
+        const step = (max - min) / (count - 1);
         const ticks = [];
-
-        for (let i = 0; i < visibleData.length; i += interval) {
-            ticks.push(visibleData[i]);
+        for (let i = 0; i < count; i++) {
+            ticks.push(Math.round(min + step * i));
         }
-
-        if (ticks[ticks.length - 1] !== visibleData[visibleData.length - 1]) {
-            ticks.push(visibleData[visibleData.length - 1]);
-        }
-
         return ticks;
     };
 
@@ -801,7 +786,9 @@ const CryptoTracker = () => {
                                                 tickFormatter={(timestamp) => new Date(timestamp).toLocaleDateString()}
                                                 allowDataOverflow={true}
                                                 ticks={generateTicks()}
-                                                interval={0}
+                                                interval="preserveStartEnd"
+                                                minTickGap={40}
+                                                tick={{ fontSize: 12 }}
                                             />
                                             <YAxis
                                                 yAxisId="left"
