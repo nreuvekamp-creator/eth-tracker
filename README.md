@@ -1,13 +1,19 @@
 # ETH Tracker: An Ethereum Portfolio Tracker
 
+> ## 🙏 Credits
+> This project is an **Ethereum port of [`crypto-tracker`](https://github.com/maartenn/crypto-tracker)
+> by [maartenn](https://github.com/maartenn)**. The original design, UI, chart and overall
+> architecture are entirely their work — this repository adapts it from Bitcoin (UTXO / sats)
+> to Ethereum (accounts / ETH). All credit for the concept and the underlying app goes to
+> maartenn. Please check out and star the [original repository](https://github.com/maartenn/crypto-tracker).
+
 Track your Ethereum holdings, visualize your portfolio's growth over time, and analyze
 your performance. It fetches transaction data for your Ethereum addresses and combines it
 with historical ETH price data (in EUR and USD) to give a complete overview — fully
 client-side and **keyless** (no API keys required).
 
-This is an Ethereum port of [maartenn/crypto-tracker](https://github.com/maartenn/crypto-tracker)
-(a Bitcoin tracker). Ethereum is account-based (wei / ETH) instead of Bitcoin's UTXO model
-(satoshi), so the data engine differs; the UI and features are the same.
+Ethereum is account-based (wei / ETH) instead of Bitcoin's UTXO model (satoshi), so the data
+engine differs; the UI and features are the same as the original.
 
 ## Features
 
